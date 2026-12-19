@@ -40,9 +40,9 @@ def ramp(steps, n):
 
 
 def load(run_dir: Path):
-    meta = json.loads((run_dir / "metadata.json").read_text())
+    meta = json.loads((run_dir / "metadata.json").read_text(encoding="utf-8"))
     labels = {m["key"]: m["label"] for m in meta["maps"]}
-    tables = {p.stem: pd.read_csv(p) for p in run_dir.glob("*.csv")}
+    tables = {p.stem: pd.read_csv(p, encoding="utf-8") for p in run_dir.glob("*.csv")}
     return meta, labels, tables
 
 

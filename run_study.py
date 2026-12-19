@@ -60,10 +60,10 @@ def parse_args(argv=None):
 
 def recompute(groups_csv: str, out_dir: str) -> Path:
     groups_path = Path(groups_csv)
-    meta = json.loads((groups_path.parent / "metadata.json").read_text())
+    meta = json.loads((groups_path.parent / "metadata.json").read_text(encoding="utf-8"))
     keys = [m["key"] for m in meta["maps"]]
     labels = {m["key"]: m["label"] for m in meta["maps"]}
-    groups = pd.read_csv(groups_path)
+    groups = pd.read_csv(groups_path, encoding="utf-8")
     tables = stats.all_tables(groups, keys)
     return write_outputs(out_dir, groups, tables, labels, meta)
 
@@ -87,7 +87,7 @@ def run(args) -> Path:
     proj_info = {"crs": info.get("crs") or info.get("wkt"), "transform": info["transform"]}
 
     if args.aoi:
-        aoi = json.loads(Path(args.aoi).read_text())
+        aoi = json.loads(Path(args.aoi).read_text(encoding="utf-8"))
         regions = [("custom", args.aoi_name, layers.region_from_geojson(aoi), args.aoi)]
     else:
         regions = [(k, C.REGIONS[k]["label"], layers.region_from_boundaries(k), C.BOUNDARIES_ID)

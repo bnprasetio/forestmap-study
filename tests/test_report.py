@@ -18,12 +18,12 @@ def test_write_outputs_and_recompute(tmp_path):
     for name in ["groups", "map_totals", "pairwise", "agreement_counts", "sole_dissent",
                  "patterns", "stratum_totals", "agreement_counts_by_stratum"]:
         assert (out / f"{name}.csv").exists()
-    summary = (out / "summary.md").read_text()
+    summary = (out / "summary.md").read_text(encoding="utf-8")
     assert "## Region A" in summary and "## All regions" in summary
     assert "GFC2020 / TMF" in summary or "TMF / GFC2020" in summary
-    assert json.loads((out / "metadata.json").read_text())["grid"] == "test grid"
+    assert json.loads((out / "metadata.json").read_text(encoding="utf-8"))["grid"] == "test grid"
 
     run_study.main(["--from-groups", str(out / "groups.csv"), "--out", str(tmp_path / "again")])
-    a = pd.read_csv(out / "pairwise.csv")
-    b = pd.read_csv(tmp_path / "again" / "pairwise.csv")
+    a = pd.read_csv(out / "pairwise.csv", encoding="utf-8")
+    b = pd.read_csv(tmp_path / "again" / "pairwise.csv", encoding="utf-8")
     pd.testing.assert_frame_equal(a, b)

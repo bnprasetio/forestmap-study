@@ -38,9 +38,9 @@ def test_cli_run_with_fake_ee(tmp_path):
         run_study.main(["--project", "p", "--regions", "riau", "--no-preview",
                         "--out", str(tmp_path)])
 
-    meta = json.loads((tmp_path / "metadata.json").read_text())
+    meta = json.loads((tmp_path / "metadata.json").read_text(encoding="utf-8"))
     assert [m["key"] for m in meta["maps"]] == ["gfc2020", "tmf", "worldcover", "hansen30"]
     assert meta["regions"][0]["tiles"] == 3 * 3
-    totals = pd.read_csv(tmp_path / "map_totals.csv")
+    totals = pd.read_csv(tmp_path / "map_totals.csv", encoding="utf-8")
     assert set(totals["forest_ha"]) == {9 * 35.0}
     assert set(totals["land_ha"]) == {9 * 45.0}

@@ -88,9 +88,9 @@ def write_outputs(out_dir, groups: pd.DataFrame, tables: Dict[str, pd.DataFrame]
                   labels: Dict[str, str], meta: dict) -> Path:
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    groups.to_csv(out / "groups.csv", index=False)
+    groups.to_csv(out / "groups.csv", index=False, encoding="utf-8")
     for name, df in tables.items():
-        df.to_csv(out / f"{name}.csv", index=False, float_format="%.4f")
-    (out / "metadata.json").write_text(json.dumps(meta, indent=2))
-    (out / "summary.md").write_text(summary_markdown(tables, labels, meta))
+        df.to_csv(out / f"{name}.csv", index=False, float_format="%.4f", encoding="utf-8")
+    (out / "metadata.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
+    (out / "summary.md").write_text(summary_markdown(tables, labels, meta), encoding="utf-8")
     return out
