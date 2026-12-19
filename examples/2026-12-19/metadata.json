@@ -1,0 +1,109 @@
+{
+  "run_date": "2026-12-19",
+  "baseline_year": 2020,
+  "grid": "Hansen/TMF grid, 0.00025 degrees (about 30 m); 10 m maps aggregated (forest if >= 50% of 10 m pixels)",
+  "scale_m": 30,
+  "projection": {
+    "crs": "EPSG:4326",
+    "transform": [
+      0.00025,
+      0,
+      -180,
+      0,
+      -0.00025,
+      80
+    ]
+  },
+  "land_mask": "Hansen datamask == 1",
+  "code_layout": "bit i = maps[i] says forest; stratum = code // 2**len(maps)",
+  "strata": {
+    "0": "not oil palm",
+    "1": "industrial oil palm",
+    "2": "smallholder oil palm"
+  },
+  "maps": [
+    {
+      "key": "gfc2020",
+      "label": "JRC GFC2020",
+      "native": "10m",
+      "definition": "JRC GFC2020 V4, Map == 1"
+    },
+    {
+      "key": "tmf",
+      "label": "JRC TMF",
+      "native": "30m",
+      "definition": "JRC TMF Dec2020 in [1, 2] (undisturbed or degraded)"
+    },
+    {
+      "key": "worldcover",
+      "label": "ESA WorldCover",
+      "native": "10m",
+      "definition": "ESA WorldCover 2020 Map in [10, 95] (tree cover, mangroves)"
+    },
+    {
+      "key": "hansen30",
+      "label": "Hansen GFC \u226530%",
+      "native": "30m",
+      "definition": "Hansen treecover2000 >= 30% and no loss 2001-2020"
+    }
+  ],
+  "regions": [
+    {
+      "key": "riau",
+      "label": "Riau",
+      "boundary_source": "WM/geoLab/geoBoundaries/600/ADM1",
+      "bounds": [
+        100.07234534185979,
+        -1.1204115527305212,
+        103.80955358294732,
+        2.5555955277558713
+      ],
+      "tiles": 20
+    },
+    {
+      "key": "central_kalimantan",
+      "label": "Central Kalimantan",
+      "boundary_source": "WM/geoLab/geoBoundaries/600/ADM1",
+      "bounds": [
+        110.73447061065863,
+        -3.543411268400544,
+        115.84835057204735,
+        0.795405532631304
+      ],
+      "tiles": 30
+    }
+  ],
+  "dataset_log": [
+    [
+      "2026-12-19",
+      "JRC GFC2020 V4",
+      "JRC/GFC2020/V4"
+    ],
+    [
+      "2026-12-19",
+      "JRC TMF annual change v1_2025",
+      "projects/JRC/TMF/v1_2025/AnnualChanges"
+    ],
+    [
+      "2026-12-19",
+      "ESA WorldCover 2020 v100",
+      "ESA/WorldCover/v100"
+    ],
+    [
+      "2026-12-19",
+      "Hansen GFC v1.13",
+      "UMD/hansen/global_forest_change_2025_v1_13"
+    ],
+    [
+      "2026-12-19",
+      "Global oil palm v1.2",
+      "BIOPAMA/GlobalOilPalm/v1_2"
+    ],
+    [
+      "2026-12-19",
+      "geoBoundaries ADM1 v6.0.0",
+      "WM/geoLab/geoBoundaries/600/ADM1"
+    ]
+  ],
+  "earthengine_api": "1.7.33"
+}

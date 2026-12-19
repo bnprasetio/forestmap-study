@@ -1,0 +1,37 @@
+region,stratum,map,land_ha,forest_ha,forest_pct
+Riau,not oil palm,gfc2020,6020378.4551,2935565.3907,48.7605
+Riau,not oil palm,tmf,6020378.4551,2533060.7818,42.0748
+Riau,not oil palm,worldcover,6020378.4551,5093928.8515,84.6114
+Riau,not oil palm,hansen30,6020378.4551,2978608.2369,49.4754
+Riau,industrial oil palm,gfc2020,1755005.8780,5.3081,0.0003
+Riau,industrial oil palm,tmf,1755005.8780,21461.9550,1.2229
+Riau,industrial oil palm,worldcover,1755005.8780,1707684.4608,97.3036
+Riau,industrial oil palm,hansen30,1755005.8780,526201.2594,29.9829
+Riau,smallholder oil palm,gfc2020,1001499.4440,19.5391,0.0020
+Riau,smallholder oil palm,tmf,1001499.4440,23252.0628,2.3217
+Riau,smallholder oil palm,worldcover,1001499.4440,987647.0283,98.6168
+Riau,smallholder oil palm,hansen30,1001499.4440,339435.5676,33.8927
+Central Kalimantan,not oil palm,gfc2020,13581375.6516,10866335.0995,80.0091
+Central Kalimantan,not oil palm,tmf,13581375.6516,10487046.8479,77.2164
+Central Kalimantan,not oil palm,worldcover,13581375.6516,11719263.8979,86.2892
+Central Kalimantan,not oil palm,hansen30,13581375.6516,10502856.8931,77.3328
+Central Kalimantan,industrial oil palm,gfc2020,1531498.9042,14.3031,0.0009
+Central Kalimantan,industrial oil palm,tmf,1531498.9042,10245.4659,0.6690
+Central Kalimantan,industrial oil palm,worldcover,1531498.9042,1468768.2886,95.9040
+Central Kalimantan,industrial oil palm,hansen30,1531498.9042,199398.3408,13.0198
+Central Kalimantan,smallholder oil palm,gfc2020,133053.9690,78.8233,0.0592
+Central Kalimantan,smallholder oil palm,tmf,133053.9690,5142.4004,3.8649
+Central Kalimantan,smallholder oil palm,worldcover,133053.9690,124251.7309,93.3845
+Central Kalimantan,smallholder oil palm,hansen30,133053.9690,27264.9920,20.4917
+All regions,not oil palm,gfc2020,19601754.1067,13801900.4902,70.4116
+All regions,not oil palm,tmf,19601754.1067,13020107.6297,66.4232
+All regions,not oil palm,worldcover,19601754.1067,16813192.7494,85.7739
+All regions,not oil palm,hansen30,19601754.1067,13481465.1300,68.7768
+All regions,industrial oil palm,gfc2020,3286504.7822,19.6112,0.0006
+All regions,industrial oil palm,tmf,3286504.7822,31707.4209,0.9648
+All regions,industrial oil palm,worldcover,3286504.7822,3176452.7494,96.6514
+All regions,industrial oil palm,hansen30,3286504.7822,725599.6002,22.0782
+All regions,smallholder oil palm,gfc2020,1134553.4130,98.3624,0.0087
+All regions,smallholder oil palm,tmf,1134553.4130,28394.4632,2.5027
+All regions,smallholder oil palm,worldcover,1134553.4130,1111898.7592,98.0032
+All regions,smallholder oil palm,hansen30,1134553.4130,366700.5596,32.3211

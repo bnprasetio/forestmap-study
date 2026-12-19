@@ -60,7 +60,11 @@ def fig_forest_share(tables, labels, out):
         y = range(len(d))
         ax.barh(y, d["forest_pct"], color=SERIES_1, height=0.55)
         for yi, (pct, ha) in enumerate(zip(d["forest_pct"], d["forest_ha"])):
-            ax.text(pct + 1, yi, f"{pct:.0f}%  ({ha / 1e6:.2f} Mha)", va="center", fontsize=8.5, color=TEXT)
+            label = f"{pct:.0f}%  ({ha / 1e6:.2f} Mha)"
+            if pct > 70:  # long bars: label inside, so it never runs into the next panel
+                ax.text(pct - 1, yi, label, va="center", ha="right", fontsize=8.5, color="white")
+            else:
+                ax.text(pct + 1, yi, label, va="center", fontsize=8.5, color=TEXT)
         ax.set_yticks(list(y), [labels.get(k, k) for k in d["map"]])
         ax.set_xlim(0, 100)
         ax.set_title(region, loc="left", fontsize=11, color=TEXT)

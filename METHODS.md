@@ -1,6 +1,6 @@
 # Methods note
 
-This note documents how the comparison is built, so that it can be reproduced and challenged, and how to read the results when choosing a 2020 forest baseline. Section 6 is written from the results of a published run; until a run is published it lists only the questions the run answers.
+This note documents how the comparison is built, so that it can be reproduced and challenged, and how to read the results when choosing a 2020 forest baseline. Section 6 gives the answers from the run of 19 December 2026.
 
 ## 1. Question
 
@@ -60,14 +60,21 @@ Across all maps:
 
 ## 6. Reading the results: which map to trust where
 
-To be completed from the first published run. The run is designed to answer these questions, each from a specific table:
+Answers from the run of 19 December 2026 (four maps, 30 m grid, Riau and Central Kalimantan; outputs in `examples/2026-12-19/`). Each answer points to the table it comes from.
 
-1. How much does the 2020 forest area depend on the map chosen? (`map_totals.csv`)
-2. Which pairs of maps agree best, and is that agreement much better than chance? (`pairwise.csv`, kappa)
-3. How much land is high-confidence forest or non-forest (all maps agree), and how much is contested? (`agreement_counts.csv`)
-4. Which map is most often the odd one out, and does it add forest or remove it? (`sole_dissent.csv`)
-5. How does each map treat oil palm, and is the contested land concentrated there? (`stratum_totals.csv`, `agreement_counts_by_stratum.csv`)
-6. Do the answers change between provinces? (every table, per region)
+1. **How much does 2020 forest area depend on the map?** A lot in Riau, little in Central Kalimantan. Riau: 2.58 Mha (TMF) to 3.84 Mha (Hansen ≥30%) among the forest-oriented maps, and 7.79 Mha in WorldCover. Central Kalimantan: 10.50 to 10.87 Mha, and 13.31 Mha in WorldCover. (`map_totals.csv`)
+2. **Which maps agree best?** GFC2020 and TMF (kappa 0.56 in Riau, 0.77 in Central Kalimantan), then TMF and Hansen. Every pair with WorldCover has kappa of 0.34 or less, and 0.10 or less in Riau. (`pairwise.csv`)
+3. **How much land is contested?** Land called forest by one to three of the four maps: 74.9% of Riau and 37.4% of Central Kalimantan. Leaving WorldCover out, 40.8% and 23.4%. (`agreement_counts.csv`, recomputed from `groups.csv` for the three-map figure)
+4. **Which map is the odd one out?** WorldCover, by adding forest: 2.95 Mha in Riau and 1.99 Mha in Central Kalimantan are forest in WorldCover only. Hansen ≥30% is the second outlier in Central Kalimantan, by leaving out 0.86 Mha that the other three call forest. (`sole_dissent.csv`, `patterns.csv`)
+5. **How does each map treat oil palm?** Of 4.42 Mha of oil palm planted by 2020: WorldCover 97.0% tree cover, Hansen ≥30% 24.7% forest, TMF 1.4%, GFC2020 118 ha. 95% or more of oil palm in both provinces is contested, against 64% (Riau) and 30% (Central Kalimantan) of the land outside oil palm. (`stratum_totals.csv`, `agreement_counts_by_stratum.csv`)
+6. **Does the province matter?** Yes. Disagreement is roughly twice as high in Riau, both inside and outside oil palm, and oil palm covers 31% of Riau's land against 11% of Central Kalimantan's. (`agreement_counts_by_stratum.csv`)
+
+Guidance that follows from these numbers:
+
+- Do not use a land cover tree class (WorldCover) as a forest baseline in plantation landscapes.
+- Mask tree cover (Hansen) with a land-use layer before using it as a forest baseline.
+- Use GFC2020 and TMF together and send the land where they disagree (1.66 Mha in Riau, 1.49 Mha in Central Kalimantan, nearly all outside oil palm) to manual review.
+- Next tests: the 10% Hansen threshold, the national land cover map, and an accuracy assessment that uses the agreement classes as sampling strata.
 
 ## 7. Limitations
 

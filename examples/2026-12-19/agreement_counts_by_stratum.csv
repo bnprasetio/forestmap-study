@@ -1,0 +1,46 @@
+region,stratum_name,n_maps_forest,area_ha,pct
+Riau,not oil palm,0,474899.4029,7.8882
+Riau,not oil palm,1,1503803.3420,24.9786
+Riau,not oil palm,2,1765287.0818,29.3219
+Riau,not oil palm,3,598768.7586,9.9457
+Riau,not oil palm,4,1677619.8698,27.8657
+Riau,industrial oil palm,0,44948.0118,2.5611
+Riau,industrial oil palm,1,1171866.5984,66.7728
+Riau,industrial oil palm,2,531087.4955,30.2613
+Riau,industrial oil palm,3,7103.6954,0.4048
+Riau,industrial oil palm,4,0.0769,0.0000
+Riau,smallholder oil palm,0,11124.1055,1.1107
+Riau,smallholder oil palm,1,639686.9585,63.8729
+Riau,smallholder oil palm,2,341399.9778,34.0889
+Riau,smallholder oil palm,3,9286.3254,0.9272
+Riau,smallholder oil palm,4,2.0769,0.0002
+Central Kalimantan,not oil palm,0,663097.2679,4.8824
+Central Kalimantan,not oil palm,1,1362573.7163,10.0327
+Central Kalimantan,not oil palm,2,1270337.2310,9.3535
+Central Kalimantan,not oil palm,3,1469215.1857,10.8179
+Central Kalimantan,not oil palm,4,8816152.2508,64.9135
+Central Kalimantan,industrial oil palm,0,50083.1916,3.2702
+Central Kalimantan,industrial oil palm,1,1288279.1101,84.1188
+Central Kalimantan,industrial oil palm,2,189268.4409,12.3584
+Central Kalimantan,industrial oil palm,3,3862.2401,0.2522
+Central Kalimantan,industrial oil palm,4,5.9216,0.0004
+Central Kalimantan,smallholder oil palm,0,6671.0826,5.0138
+Central Kalimantan,smallholder oil palm,1,97860.7327,73.5497
+Central Kalimantan,smallholder oil palm,2,26714.5488,20.0780
+Central Kalimantan,smallholder oil palm,3,1782.3033,1.3395
+Central Kalimantan,smallholder oil palm,4,25.3016,0.0190
+All regions,not oil palm,0,1137996.6708,5.8056
+All regions,not oil palm,1,2866377.0582,14.6231
+All regions,not oil palm,2,3035624.3128,15.4865
+All regions,not oil palm,3,2067983.9443,10.5500
+All regions,not oil palm,4,10493772.1206,53.5349
+All regions,industrial oil palm,0,95031.2034,2.8916
+All regions,industrial oil palm,1,2460145.7084,74.8560
+All regions,industrial oil palm,2,720355.9364,21.9186
+All regions,industrial oil palm,3,10965.9354,0.3337
+All regions,industrial oil palm,4,5.9985,0.0002
+All regions,smallholder oil palm,0,17795.1881,1.5685
+All regions,smallholder oil palm,1,737547.6912,65.0078
+All regions,smallholder oil palm,2,368114.5266,32.4458
+All regions,smallholder oil palm,3,11068.6287,0.9756
+All regions,smallholder oil palm,4,27.3785,0.0024

@@ -88,9 +88,49 @@ The Ministry of Forestry's land cover map is the official national reference, bu
 3. Check the class codes against `KLHK_NATURAL_FOREST_CLASSES` and `KLHK_PLANTED_FOREST_CLASSES` in `config.py`.
 4. Run with `--klhk-asset users/you/your_asset --klhk-field CLASS_COLUMN`.
 
-## Results
+## Results: run of 19 December 2026
 
-No run has been published yet. The first run's outputs and figures will be added under `examples/` with the date of the run.
+Four maps (GFC2020, TMF, WorldCover, Hansen at 30% canopy) on the default 30 m grid, over Riau (8.78 Mha of land) and Central Kalimantan (15.25 Mha). All outputs are in [`examples/2026-12-19/`](examples/2026-12-19/), starting with [`summary.md`](examples/2026-12-19/summary.md). Figures are made with `python scripts/make_figures.py examples/2026-12-19 docs/figures/2026-12-19`.
+
+![Number of maps calling each 30 m cell forest in 2020, Riau and Central Kalimantan](docs/figures/2026-12-19/agreement_maps.png)
+
+*Preview maps are drawn at display resolution; all numbers below come from the full 30 m comparison.*
+
+| | Riau | Central Kalimantan |
+|---|---:|---:|
+| Forest in 2020, JRC GFC2020 | 2.94 Mha (33.4%) | 10.87 Mha (71.3%) |
+| Forest in 2020, JRC TMF | 2.58 Mha (29.4%) | 10.50 Mha (68.9%) |
+| Forest in 2020, Hansen ≥30% | 3.84 Mha (43.8%) | 10.73 Mha (70.4%) |
+| Forest in 2020, ESA WorldCover | 7.79 Mha (88.7%) | 13.31 Mha (87.3%) |
+| Forest in all four maps | 19.1% of land | 57.8% of land |
+| Forest in one to three maps (contested) | 74.9% | 37.4% |
+| Contested, leaving WorldCover out | 40.8% | 23.4% |
+| Best-agreeing pair: GFC2020 / TMF, kappa | 0.56 | 0.77 |
+| Land where GFC2020 and TMF disagree | 1.66 Mha (18.9%) | 1.49 Mha (9.8%) |
+
+![Share of land called forest by each map](docs/figures/2026-12-19/forest_share.png)
+
+**What the run shows**
+
+1. **The baseline choice matters far more in Riau than in Central Kalimantan.** In Central Kalimantan three of the maps agree on total forest within 0.4 Mha (69–71% of land). In Riau they range from 2.58 to 3.84 Mha, and only 19.1% of the land is forest in all four maps.
+2. **ESA WorldCover is the outlier, because it maps tree cover, not forest.** It is the only map calling 2.95 Mha of Riau forest (a third of the province) and 1.99 Mha of Central Kalimantan. Of that, 1.81 Mha and 1.37 Mha lie in mapped oil palm.
+3. **The maps treat oil palm very differently.** Across 4.42 Mha of oil palm planted by 2020 in the two provinces, WorldCover counts 97.0% as tree cover and Hansen ≥30% counts 24.7% as forest, while TMF counts 1.4% and GFC2020 only 118 ha. Without a land-use mask, tree cover maps would flag many palm plots against a forest baseline they were never part of.
+4. **GFC2020 and TMF agree best, and still disagree on large areas.** Kappa is 0.56 in Riau and 0.77 in Central Kalimantan, yet they disagree on 1.66 Mha and 1.49 Mha, and 97–99% of that lies outside mapped oil palm. This is land where a plot can pass with one baseline and fail with the other.
+5. **Hansen at 30% misses forest the other three agree on in Central Kalimantan.** 0.86 Mha is forest in GFC2020, TMF and WorldCover but not in Hansen, almost all of it outside oil palm. Possible reasons, not tested here: canopy below 30% in 2000, or trees that grew in after 2000, since the gain layer is not used. A run with `--hansen-thresholds 10 30` would test the first.
+
+![Land by number of maps calling it forest, by oil palm stratum](docs/figures/2026-12-19/agreement_by_stratum.png)
+
+![Area where one map disagrees with all the others](docs/figures/2026-12-19/sole_dissent.png)
+
+![Cohen's kappa for every pair of maps](docs/figures/2026-12-19/pairwise_kappa.png)
+
+**What this means for choosing a baseline**
+
+- A land cover tree class (WorldCover) is not a substitute for a forest map in plantation landscapes; it is useful as a "trees present" layer.
+- Tree cover from Hansen needs a land-use mask, such as an oil palm map, before it is used as a 2020 forest baseline.
+- GFC2020 and TMF are the closest pair and both leave out almost all oil palm. Using both and flagging the land where they disagree, rather than picking one, puts manual review where the choice changes the answer.
+
+These are agreement results, not accuracy results: where maps agree they can still be wrong together. The figures for oil palm also inherit the errors of the oil palm map.
 
 ## Tests
 
